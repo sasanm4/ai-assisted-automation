@@ -1,5 +1,7 @@
 # AI-Assisted Automation
 
+![AI-assisted programming, reviewed and explained](story-ai-programming.png)
+
 Practical AI-assisted programming and automation: small scripts and workflows that are reviewed, tested, and explained in writing — not blindly generated.
 
 ## What this covers
