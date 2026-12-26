@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume Builder Pro — by Sasan M</title>
+<meta name="description" content="Professional, ATS-friendly resume templates. Edit in your browser, print to PDF.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="no-print">
+  <h1>Resume Builder Pro</h1>
+  <p>Professional resumes, written to get interviews. Edit the sample, switch templates, print to PDF.</p>
+  <div class="toolbar">
+    <label>Template
+      <select id="template">
+        <option value="modern">Modern</option>
+        <option value="classic">Classic (ATS)</option>
+        <option value="compact">Compact</option>
+      </select>
+    </label>
+    <label>Accent <input type="color" id="accent" value="#2563eb"></label>
+    <button id="printBtn" type="button">Print / Save PDF</button>
+    <button id="sampleBtn" type="button">Load sample</button>
+    <button id="clearBtn" type="button">Clear saved</button>
+  </div>
+</header>
+<main class="layout">
+  <form id="editor" class="no-print" aria-label="Resume editor">
+    <label>Full name <input name="name" autocomplete="name"></label>
+    <label>Headline <input name="headline"></label>
+    <label>Email <input name="email" type="email"></label>
+    <label>Location <input name="location"></label>
+    <label>Website <input name="website"></label>
+    <label>Summary <textarea name="summary" rows="4"></textarea></label>
+    <label>Experience (one role per block: Title | Company | Dates, then - bullets)
+      <textarea name="experience" rows="8"></textarea></label>
+    <label>Skills (comma separated) <textarea name="skills" rows="3"></textarea></label>
+    <label>Education <textarea name="education" rows="3"></textarea></label>
+    <p class="hint">Your text auto-saves in this browser only (localStorage). Nothing is uploaded.</p>
+  </form>
+  <article id="resume" class="resume modern" aria-label="Resume preview">
+    <h2 id="r-name"></h2>
+    <p id="r-headline" class="headline"></p>
+    <p id="r-contact" class="contact"></p>
+    <section><h3>Summary</h3><p id="r-summary"></p></section>
+    <section><h3>Experience</h3><div id="r-experience"></div></section>
+    <section><h3>Skills</h3><ul id="r-skills" class="skills"></ul></section>
+    <section><h3>Education</h3><p id="r-education"></p></section>
+  </article>
+</main>
+<footer class="no-print"><p>Need it written for you? Professional resume service by <a href="https://github.com/sasanm4">Sasan M</a> — Written Geek Help Delivered.</p></footer>
+<script src="app.js"></script>
+</body>
+</html>
