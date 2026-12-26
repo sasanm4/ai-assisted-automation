@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crypto Support Desk — Geek Help PWA</title>
+<meta name="description" content="Written-first crypto support dashboard: tickets, macros, safety checklists. Works offline, data stays on your device.">
+<meta name="theme-color" content="#0f172a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div><h1>🛟 Crypto Support Desk</h1><p>Geek Help PWA · Written Geek Help Delivered · by Sasan M</p></div>
+  <div class="actions"><button id="themeBtn" type="button">🌙</button>
+  <button id="installBtn" type="button" hidden>Install app</button></div>
+</header>
+<div class="alert" role="alert">⚠️ <strong>Never share</strong> your seed phrase, private key, password, or one-time codes — with anyone, including support. This app stores data only in your browser.</div>
+<nav class="tabs" role="tablist">
+  <button data-tab="dashboard" class="active" type="button">Dashboard</button>
+  <button data-tab="tickets" type="button">Tickets</button>
+  <button data-tab="templates" type="button">Templates / Macros</button>
+  <button data-tab="checklist" type="button">Safety Checklist</button>
+  <button data-tab="tools" type="button">Tools</button>
+</nav>
+<main>
+<section id="tab-dashboard" class="tab active">
+  <div class="stats" id="stats"></div>
+  <h2>Quick actions</h2>
+  <div class="grid">
+    <button class="card action" data-goto="tickets" type="button">➕ New ticket</button>
+    <button class="card action" data-template="safety" type="button">🛡️ Copy safety opener</button>
+    <button class="card action" data-goto="checklist" type="button">✅ Pre-send checklist</button>
+    <button class="card action" id="exportBtn" type="button">⬇️ Export tickets (JSON)</button>
+  </div>
+  <h2>Recent tickets</h2><div id="recent"></div>
+</section>
+<section id="tab-tickets" class="tab">
+  <h2>Tickets</h2>
+  <form id="ticketForm">
+    <input name="title" required placeholder="Title e.g. USDT deposit not arriving">
+    <select name="category"><option>crypto</option><option>account</option><option>billing</option><option>technical</option><option>data</option><option>other</option></select>
+    <select name="priority"><option>low</option><option selected>medium</option><option>high</option><option>urgent</option></select>
+    <select name="status"><option>open</option><option>pending</option><option>closed</option></select>
+    <input name="network" placeholder="Network e.g. TRC-20">
+    <input name="txhash" placeholder="Transaction hash / ID (optional)">
+    <textarea name="notes" rows="4" placeholder="Notes — never paste passwords, codes, or seed phrases"></textarea>
+    <button type="submit">Add ticket</button>
+  </form>
+  <div class="filters"><input id="search" placeholder="Search tickets…">
+  <select id="filterStatus"><option value="">All statuses</option><option>open</option><option>pending</option><option>closed</option></select></div>
+  <div id="ticketList"></div>
+</section>
+<section id="tab-templates" class="tab"><h2>Ticket templates / macros</h2>
+  <p>Click to copy. Replace {{placeholders}} before sending.</p><div id="templateList" class="grid"></div></section>
+<section id="tab-checklist" class="tab"><h2>Safety checklist</h2>
+  <div id="checklist"></div><p id="checkProgress"></p>
+  <button id="resetChecklist" type="button">Reset checklist</button></section>
+<section id="tab-tools" class="tab"><h2>Tools</h2>
+  <div class="card"><h3>Address / hash sanity check</h3>
+  <input id="addrInput" placeholder="Paste address or hash (checked locally only)">
+  <button id="addrBtn" type="button">Check format</button><p id="addrResult"></p></div>
+  <div class="card"><h3>Data</h3><button id="seedBtn" type="button">Load sample tickets</button>
+  <button id="wipeBtn" type="button">Delete all local data</button></div>
+</section>
+</main>
+<footer><p>Built by <a href="https://github.com/sasanm4">Sasan M</a> · Sample data is synthetic · Not financial advice</p></footer>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body></html>
