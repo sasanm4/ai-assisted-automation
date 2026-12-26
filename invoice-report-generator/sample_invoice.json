@@ -1,0 +1,16 @@
+{
+  "number": "SAMPLE-001",
+  "from": "Sasan M (sample)",
+  "to": "Sample Client (fictional)",
+  "date": "2026-12-26",
+  "due_date": "2027-01-09",
+  "currency": "USD",
+  "items": [
+    {"description": "Sample: spreadsheet cleanup (example)", "quantity": 2, "unit_price": "25.00"},
+    {"description": "Sample: written troubleshooting guide (example)", "quantity": 1, "unit_price": "40.00"}
+  ],
+  "discount": "0.00",
+  "tax_rate_percent": "0",
+  "notes": "Synthetic sample invoice for demonstration only.",
+  "work_summary": ["Sample deliverable one", "Sample deliverable two"]
+}
